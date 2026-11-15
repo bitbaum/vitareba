@@ -1,6 +1,6 @@
 "use client";
 
-import { Markdown } from "@bitbaum/chatkit/react";
+import { Composer, Markdown } from "@bitbaum/chatkit/react";
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams } from "next/navigation";
@@ -18,7 +18,6 @@ export default function AdminThreadPage() {
   const threadId = params.threadId as string;
   const [thread, setThread] = useState<ThreadDetailWithPatient | null>(null);
   const [loadError, setLoadError] = useState(false);
-  const [body, setBody] = useState("");
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -53,9 +52,13 @@ export default function AdminThreadPage() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [thread?.messages.length]);
 
-  async function handleSend(e: React.FormEvent) {
-    e.preventDefault();
-    if (!body.trim()) return;
+  async function handleSend(body: string): Promise<boolean> {
+    if (!body.trim()) return false;
+    // Composer has no maxLength: keep the draft and say why, rather than a 400.
+    if (body.length > MESSAGE_BODY_MAX_LENGTH) {
+      setSendError(`Messages can be at most ${MESSAGE_BODY_MAX_LENGTH} characters.`);
+      return false;
+    }
     setSending(true);
     setSendError("");
     try {
@@ -66,12 +69,13 @@ export default function AdminThreadPage() {
       });
       if (!res.ok) {
         setSendError("Failed to send. Please try again.");
-        return;
+        return false;
       }
-      setBody("");
       load();
+      return true;
     } catch {
       setSendError("Failed to send. Please try again.");
+      return false;
     } finally {
       setSending(false);
     }
@@ -132,25 +136,15 @@ export default function AdminThreadPage() {
       </div>
 
       <div className={styles.card}>
-        <form onSubmit={handleSend} className={styles.composeForm}>
-          <textarea
-            aria-label="Reply"
-            className={styles.composeTextarea}
-            value={body}
-            onChange={(e) => setBody(e.target.value)}
-            maxLength={MESSAGE_BODY_MAX_LENGTH}
-            placeholder="Reply to patient…"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                handleSend(e);
-              }
-            }}
-          />
-          <button type="submit" className={styles.sendBtn} disabled={sending || !body.trim()}>
-            {sending ? "Sending…" : "Send"}
-          </button>
-        </form>
+        {/* Health data: no microphone until an EU/CH, DPA-covered transcription
+            route exists (see components/shared/TextBox.tsx). */}
+        <Composer
+          onSend={handleSend}
+          sending={sending}
+          placeholder="Reply to patient…"
+          ariaLabel="Reply"
+          voice={false}
+        />
         {sendError && <p className={styles.formError}>{sendError}</p>}
         {/* Outside the form: asking the assistant is a separate act from replying
             to the patient, and must never be what Enter does. */}

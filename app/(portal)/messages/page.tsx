@@ -14,6 +14,7 @@ import { PORTAL_ROUTES } from "@/lib/config/routes";
 import { LoadingState } from "@/components/LoadingState";
 import { SafetyNotice } from "@/components/clinical/SafetyNotice";
 import { PortalPageHeader } from "@/components/portal/PortalPageHeader";
+import { TextBox } from "@/components/shared/TextBox";
 
 type Clinician = NonNullable<ThreadClinician>;
 
@@ -188,11 +189,10 @@ function MessagesView() {
               <label className={authStyles.label} htmlFor="body">
                 Message
               </label>
-              <textarea
+              <TextBox
                 id="body"
-                className={styles.formTextarea}
                 value={body}
-                onChange={(e) => setBody(e.target.value)}
+                onValueChange={(v) => setBody(v)}
                 required
                 maxLength={MESSAGE_BODY_MAX_LENGTH}
                 placeholder={`Write anything you'd want ${selectedName ?? UNKNOWN_CLINICIAN} to know — symptoms, questions, observations…`}

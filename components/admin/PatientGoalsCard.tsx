@@ -12,6 +12,7 @@ import {
 } from "@/lib/config/portal";
 import { goalBarGeometry } from "@/lib/domain/goals";
 import { LoadingState } from "@/components/LoadingState";
+import { TextBox } from "@/components/shared/TextBox";
 
 const GOAL_METRIC_OPTIONS: { value: string; label: string }[] = [
   { value: "", label: "None — track manually" },
@@ -237,14 +238,13 @@ export function PatientGoalsCard({ patientId }: { patientId: string }) {
               className={styles.goalFormInput}
             />
           </div>
-          <textarea
-            aria-label="Notes"
+          <TextBox
+            ariaLabel="Notes"
             placeholder="Notes (optional)"
             value={form.notes}
-            onChange={(e) => setForm((p) => ({ ...p, notes: e.target.value }))}
+            onValueChange={(v) => setForm((p) => ({ ...p, notes: v }))}
             rows={2}
             maxLength={GOAL_NOTES_MAX_LENGTH}
-            className={styles.goalFormTextarea}
           />
           <div className={styles.goalFormActions}>
             <button type="submit" disabled={saving} className={styles.goalFormSubmit}>

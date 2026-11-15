@@ -21,6 +21,7 @@ import {
   BIOLOGICAL_SEX_VALUES,
   type BiologicalSex,
 } from "@/lib/config/measurements";
+import { TextBox } from "@/components/shared/TextBox";
 
 type ProfileFields = {
   name: string;
@@ -93,6 +94,10 @@ export function AdminProfileEditForm({
   function set(field: keyof ProfileFields) {
     return (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  }
+
+  function setValue(field: keyof ProfileFields) {
+    return (value: string) => setForm((prev) => ({ ...prev, [field]: value }));
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -237,12 +242,11 @@ export function AdminProfileEditForm({
         <label className={styles.assignLabel} htmlFor="ap-concern">
           Main concern
         </label>
-        <textarea
+        <TextBox
           id="ap-concern"
-          className={styles.assignFieldTextarea}
           rows={2}
           value={form.mainConcern}
-          onChange={set("mainConcern")}
+          onValueChange={setValue("mainConcern")}
           maxLength={PATIENT_NOTE_MAX_LENGTH}
         />
       </div>
@@ -250,12 +254,11 @@ export function AdminProfileEditForm({
         <label className={styles.assignLabel} htmlFor="ap-goals">
           Goals
         </label>
-        <textarea
+        <TextBox
           id="ap-goals"
-          className={styles.assignFieldTextarea}
           rows={2}
           value={form.goals}
-          onChange={set("goals")}
+          onValueChange={setValue("goals")}
           maxLength={PATIENT_NOTE_MAX_LENGTH}
         />
       </div>
@@ -263,12 +266,11 @@ export function AdminProfileEditForm({
         <label className={styles.assignLabel} htmlFor="ap-diagnosis">
           Diagnosis history
         </label>
-        <textarea
+        <TextBox
           id="ap-diagnosis"
-          className={styles.assignFieldTextarea}
           rows={2}
           value={form.diagnosisHistory}
-          onChange={set("diagnosisHistory")}
+          onValueChange={setValue("diagnosisHistory")}
           maxLength={PATIENT_NOTE_MAX_LENGTH}
         />
       </div>
@@ -277,12 +279,11 @@ export function AdminProfileEditForm({
           <label className={styles.assignLabel} htmlFor="ap-meds">
             Current medications
           </label>
-          <textarea
+          <TextBox
             id="ap-meds"
-            className={styles.assignFieldTextarea}
             rows={2}
             value={form.currentMedications}
-            onChange={set("currentMedications")}
+            onValueChange={setValue("currentMedications")}
             maxLength={PATIENT_NOTE_MAX_LENGTH}
           />
         </div>
@@ -290,12 +291,11 @@ export function AdminProfileEditForm({
           <label className={styles.assignLabel} htmlFor="ap-supps">
             Current supplements
           </label>
-          <textarea
+          <TextBox
             id="ap-supps"
-            className={styles.assignFieldTextarea}
             rows={2}
             value={form.currentSupplements}
-            onChange={set("currentSupplements")}
+            onValueChange={setValue("currentSupplements")}
             maxLength={PATIENT_NOTE_MAX_LENGTH}
           />
         </div>
@@ -344,12 +344,11 @@ export function AdminProfileEditForm({
         <label className={styles.assignLabel} htmlFor="ap-notes">
           Patient notes
         </label>
-        <textarea
+        <TextBox
           id="ap-notes"
-          className={styles.assignFieldTextarea}
           rows={3}
           value={form.notes}
-          onChange={set("notes")}
+          onValueChange={setValue("notes")}
           maxLength={PATIENT_NOTE_MAX_LENGTH}
           placeholder="Anything the patient shared outside of the portal…"
         />

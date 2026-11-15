@@ -439,30 +439,6 @@
   gap: 1rem;
 }
 
-.formTextarea {
-  width: 100%;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  font-family: inherit;
-  font-size: 0.9rem;
-  color: var(--ink);
-  resize: vertical;
-  min-height: 80px;
-  box-sizing: border-box;
-  transition: border-color var(--transition-fast);
-}
-
-.formTextarea:focus {
-  outline: none;
-  border-color: var(--teal);
-}
-
-.formTextareaLg {
-  composes: formTextarea;
-  min-height: 120px;
-}
-
 .formError {
   font-size: 0.75rem;
   color: var(--danger);
@@ -636,19 +612,6 @@
   display: flex;
   gap: 0.75rem;
   align-items: flex-end;
-}
-
-.composeTextarea {
-  composes: formTextarea;
-  flex: 1;
-  resize: none;
-  min-height: 64px;
-  font-size: 0.88rem;
-}
-
-.sendBtn {
-  composes: btnPrimary;
-  align-self: flex-end;
 }
 
 .unreadDot {

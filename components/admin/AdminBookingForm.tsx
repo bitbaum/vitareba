@@ -11,6 +11,7 @@ import {
   type BookingRow,
 } from "@/lib/config/booking-status";
 import { BOOKING_NOTES_MAX_LENGTH, BOOKING_PREFERRED_DATE_MAX_LENGTH } from "@/lib/config/portal";
+import { TextBox } from "@/components/shared/TextBox";
 
 export function AdminBookingForm({
   patientId,
@@ -149,14 +150,13 @@ export function AdminBookingForm({
         </div>
       </div>
 
-      <textarea
-        aria-label="Notes (optional)"
+      <TextBox
+        ariaLabel="Notes (optional)"
         placeholder="Notes (optional)"
         value={notes}
-        onChange={(e) => setNotes(e.target.value)}
+        onValueChange={(v) => setNotes(v)}
         rows={2}
         maxLength={BOOKING_NOTES_MAX_LENGTH}
-        className={styles.goalFormTextarea}
       />
 
       {error && <p className={styles.assignError}>{error}</p>}

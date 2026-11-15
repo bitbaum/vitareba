@@ -25,3 +25,6 @@ export type ProfileData = {
 export type FieldSetter = (
   field: keyof ProfileData,
 ) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
+
+/** ProfileForm's `setValue(field)`: the same, for fields that report a plain value (chatkit's `DictationField` via `TextBox`). */
+export type ValueSetter = (field: keyof ProfileData) => (value: string) => void;

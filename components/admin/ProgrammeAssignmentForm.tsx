@@ -11,6 +11,7 @@ import {
   phaseDescription,
 } from "@/lib/config/programmes";
 import type { ProgrammeKey, PhaseKey } from "@/lib/config/programmes";
+import { TextBox } from "@/components/shared/TextBox";
 
 type Assignment = {
   programme: ProgrammeKey;
@@ -129,14 +130,13 @@ export function ProgrammeAssignmentForm({
         <label htmlFor="prog-notes" className={styles.assignLabel}>
           Notes (optional)
         </label>
-        <textarea
+        <TextBox
           id="prog-notes"
           value={notes}
-          onChange={(e) => setNotes(e.target.value)}
+          onValueChange={(v) => setNotes(v)}
           rows={2}
           maxLength={PATIENT_NOTE_MAX_LENGTH}
           placeholder="Any notes about this assignment…"
-          className={styles.assignFieldTextarea}
         />
       </div>
 
