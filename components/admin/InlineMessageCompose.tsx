@@ -5,6 +5,7 @@ import Link from "next/link";
 import styles from "@/app/(admin)/admin.module.css";
 import { MESSAGE_SUBJECT_MAX_LENGTH, MESSAGE_BODY_MAX_LENGTH } from "@/lib/config/portal";
 import { ADMIN_ROUTES } from "@/lib/config/routes";
+import { TextBox } from "@/components/shared/TextBox";
 
 export function InlineMessageCompose({ patientId }: { patientId: string }) {
   const [expanded, setExpanded] = useState(false);
@@ -71,14 +72,13 @@ export function InlineMessageCompose({ patientId }: { patientId: string }) {
         placeholder="Subject"
         className={styles.composeInput}
       />
-      <textarea
-        aria-label="Message body"
+      <TextBox
+        ariaLabel="Message body"
         value={body}
-        onChange={(e) => setBody(e.target.value)}
+        onValueChange={(v) => setBody(v)}
         maxLength={MESSAGE_BODY_MAX_LENGTH}
         placeholder="Write a message…"
         rows={3}
-        className={styles.composeTextarea}
       />
       {error && <p className={styles.assignError}>{error}</p>}
       <div className={styles.goalFormActions}>

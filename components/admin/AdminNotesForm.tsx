@@ -4,6 +4,7 @@ import { useState } from "react";
 import styles from "@/app/(admin)/admin.module.css";
 import { SAVED_FEEDBACK_MS, PATIENT_NOTE_MAX_LENGTH } from "@/lib/config/portal";
 import { formatDateShort } from "@/lib/utils/format";
+import { TextBox } from "@/components/shared/TextBox";
 
 type Note = {
   id: string;
@@ -68,14 +69,13 @@ export function AdminNotesForm({
       )}
 
       <form onSubmit={handleSubmit} className={styles.noteForm}>
-        <textarea
-          aria-label="Clinical note"
+        <TextBox
+          ariaLabel="Clinical note"
           value={body}
-          onChange={(e) => setBody(e.target.value)}
+          onValueChange={(v) => setBody(v)}
           maxLength={PATIENT_NOTE_MAX_LENGTH}
           placeholder="Add a clinical note…"
           rows={3}
-          className={styles.composeTextarea}
         />
         {error && <p className={styles.assignError}>{error}</p>}
         <button type="submit" disabled={saving || !body.trim()} className={styles.assignSubmit}>

@@ -10,6 +10,7 @@ import {
   type MachineType,
 } from "@/lib/config/booking-status";
 import { BOOKING_NOTES_MAX_LENGTH } from "@/lib/config/portal";
+import { TextBox } from "@/components/shared/TextBox";
 
 type Props = {
   bookingType: BookingType;
@@ -112,11 +113,10 @@ export function RequestBookingForm({
               ? "Anything to prepare?"
               : "What would you like to focus on?"}
           </label>
-          <textarea
+          <TextBox
             id="notes"
-            className={styles.formTextarea}
             value={notes}
-            onChange={(e) => onNotesChange(e.target.value)}
+            onValueChange={(v) => onNotesChange(v)}
             maxLength={BOOKING_NOTES_MAX_LENGTH}
             placeholder={
               bookingType === "machine"

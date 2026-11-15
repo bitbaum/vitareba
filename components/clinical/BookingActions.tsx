@@ -25,6 +25,7 @@ import shared from "@/app/shared.module.css";
 import { CANCELLATION_POLICY, CANCELLATION_REASON_MAX } from "@/lib/config/cancellation";
 import { assessCancellation, assessReschedule, describeNotice } from "@/lib/domain/cancellation";
 import type { BookingStatus } from "@/lib/config/booking-status";
+import { TextBox } from "@/components/shared/TextBox";
 
 export type ActionableBooking = {
   id: string;
@@ -117,12 +118,11 @@ export function BookingActions({
             ? "Reason (recorded on the booking)"
             : "Anything we should know? (optional)"}
         </label>
-        <textarea
+        <TextBox
           id={`reason-${booking.id}`}
-          className={shared.formTextarea}
           value={reason}
           maxLength={CANCELLATION_REASON_MAX}
-          onChange={(e) => setReason(e.target.value)}
+          onValueChange={(v) => setReason(v)}
           placeholder={
             actorLabel === "clinic" ? "Clinician unavailable…" : "Feeling unwell, travelling…"
           }

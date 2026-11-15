@@ -22,6 +22,7 @@ import { PersonalFields } from "./PersonalFields";
 import { ClinicalContextFields } from "./ClinicalContextFields";
 import { LifestyleFields } from "./LifestyleFields";
 import { EmailPreferencesFields } from "./EmailPreferencesFields";
+import { TextBox } from "@/components/shared/TextBox";
 
 type ProfileApiData = {
   // User fields (from users table — always fresh, never stale JWT)
@@ -200,6 +201,10 @@ export function ProfileForm({ clinician = COMPANY.clinicianFallback }: { clinici
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
   }
 
+  function setValue(field: keyof ProfileData) {
+    return (value: string) => setForm((prev) => ({ ...prev, [field]: value }));
+  }
+
   if (loading) return <LoadingState />;
   if (loadError)
     return (
@@ -245,19 +250,18 @@ export function ProfileForm({ clinician = COMPANY.clinicianFallback }: { clinici
 
       <form onSubmit={handleSubmit} className={profileStyles.form}>
         <PersonalFields form={form} set={set} />
-        <ClinicalContextFields form={form} set={set} />
+        <ClinicalContextFields form={form} setValue={setValue} />
         <LifestyleFields form={form} set={set} />
 
         {/* ── Notes ────────────────────────────────────────────────── */}
         <div className={styles.card}>
           <p className={styles.cardTitle}>Notes for {clinician}</p>
           <div className={authStyles.field}>
-            <textarea
+            <TextBox
               id="notes"
-              aria-label={`Notes for ${clinician}`}
-              className={styles.formTextareaLg}
+              ariaLabel={`Notes for ${clinician}`}
               value={form.notes}
-              onChange={set("notes")}
+              onValueChange={setValue("notes")}
               maxLength={PATIENT_NOTE_MAX_LENGTH}
               placeholder={`Anything else you'd like ${clinician} to know before your first consultation…`}
             />

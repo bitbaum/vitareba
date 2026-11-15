@@ -775,14 +775,6 @@
   composes: composeRow from "../shared.module.css";
 }
 
-.composeTextarea {
-  composes: composeTextarea from "../shared.module.css";
-}
-
-.sendBtn {
-  composes: sendBtn from "../shared.module.css";
-}
-
 /* ─── Shared admin page header row ───────────────────────────────────────── */
 
 .pageHeader {
@@ -1291,11 +1283,6 @@
   background: var(--white);
 }
 
-.assignFieldTextarea {
-  composes: assignField;
-  resize: vertical;
-}
-
 .assignPreview {
   background: var(--off);
   border-radius: var(--radius-lg);
@@ -1381,11 +1368,6 @@
   cursor: pointer;
   color: var(--ink2);
   background: var(--white);
-}
-
-.goalFormTextarea {
-  composes: goalFormInput;
-  resize: vertical;
 }
 
 .goalFormGrid3 {
@@ -1669,11 +1651,6 @@
 .composeInput {
   composes: assignField;
   padding: 0.55rem 0.9rem;
-}
-
-.composeTextarea {
-  composes: assignFieldTextarea;
-  padding: 0.65rem 0.9rem;
 }
 
 .composeSend {
@@ -2203,13 +2180,9 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  /* Thread compose: stack textarea + send button vertically */
+  /* Thread compose: stack the field and its button vertically */
   .composeForm {
     flex-direction: column;
-  }
-
-  .sendBtn {
-    width: 100%;
   }
 
   /* Widen thread detail to full viewport */
