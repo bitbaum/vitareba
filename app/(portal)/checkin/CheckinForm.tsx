@@ -21,6 +21,7 @@ import { PORTAL_ROUTES } from "@/lib/config/routes";
 import { formatDateISO, formatDateMonthDay, sentenceCase } from "@/lib/utils/format";
 import { computeStreak, streakMessage } from "@/lib/domain/checkin";
 import { LoadingState } from "@/components/LoadingState";
+import { TextBox } from "@/components/shared/TextBox";
 
 type CheckinData = { date: string; notes: string } & Record<MetricKey, number>;
 
@@ -214,11 +215,10 @@ export function CheckinForm({ clinician }: { clinician: string }) {
             <label className={checkinStyles.notesLabel} htmlFor="checkin-notes">
               Notes <span className={checkinStyles.optional}>(optional)</span>
             </label>
-            <textarea
+            <TextBox
               id="checkin-notes"
-              className={styles.formTextarea}
               value={form.notes}
-              onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
+              onValueChange={(v) => setForm((prev) => ({ ...prev, notes: v }))}
               maxLength={CHECKIN_NOTES_MAX_LENGTH}
               placeholder="Anything worth noting today?"
             />

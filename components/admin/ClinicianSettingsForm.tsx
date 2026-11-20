@@ -13,6 +13,7 @@ import {
   CLINICIAN_SPECIALTY_MAX_LENGTH,
   CLINICIAN_SPECIALTIES_MAX_COUNT,
 } from "@/lib/config/portal";
+import { TextBox } from "@/components/shared/TextBox";
 
 type ProfileData = {
   bio: string | null;
@@ -159,11 +160,10 @@ export function ClinicianSettingsForm() {
           <label className={forms.label} htmlFor="bio">
             Bio
           </label>
-          <textarea
+          <TextBox
             id="bio"
-            className={shared.formTextareaLg}
             value={data.bio ?? ""}
-            onChange={(e) => setData({ ...data, bio: e.target.value || null })}
+            onValueChange={(v) => setData({ ...data, bio: v || null })}
             maxLength={CLINICIAN_BIO_MAX_LENGTH}
             placeholder="What patients should know about you before their first consultation…"
           />

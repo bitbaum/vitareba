@@ -153,12 +153,6 @@
 .formStack {
   composes: formStack from "../shared.module.css";
 }
-.formTextarea {
-  composes: formTextarea from "../shared.module.css";
-}
-.formTextareaLg {
-  composes: formTextareaLg from "../shared.module.css";
-}
 .formError {
   composes: formError from "../shared.module.css";
 }
@@ -221,15 +215,6 @@
 }
 .composeForm {
   composes: composeForm from "../shared.module.css";
-}
-.composeRow {
-  composes: composeRow from "../shared.module.css";
-}
-.composeTextarea {
-  composes: composeTextarea from "../shared.module.css";
-}
-.sendBtn {
-  composes: sendBtn from "../shared.module.css";
 }
 .unreadDot {
   composes: unreadDot from "../shared.module.css";

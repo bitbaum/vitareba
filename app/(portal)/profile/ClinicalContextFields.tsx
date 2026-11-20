@@ -3,9 +3,16 @@ import profileStyles from "./profile.module.css";
 import authStyles from "../../forms.module.css";
 import { PATIENT_NOTE_MAX_LENGTH } from "@/lib/config/portal";
 import { COMPANY } from "@/lib/config/company";
-import type { ProfileData, FieldSetter } from "./profile-types";
+import type { ProfileData, ValueSetter } from "./profile-types";
+import { TextBox } from "@/components/shared/TextBox";
 
-export function ClinicalContextFields({ form, set }: { form: ProfileData; set: FieldSetter }) {
+export function ClinicalContextFields({
+  form,
+  setValue,
+}: {
+  form: ProfileData;
+  setValue: ValueSetter;
+}) {
   return (
     <div className={styles.card}>
       <p className={styles.cardTitle}>Clinical context</p>
@@ -14,11 +21,10 @@ export function ClinicalContextFields({ form, set }: { form: ProfileData; set: F
           <label className={authStyles.label} htmlFor="concern">
             Main concern
           </label>
-          <textarea
+          <TextBox
             id="concern"
-            className={styles.formTextarea}
             value={form.mainConcern}
-            onChange={set("mainConcern")}
+            onValueChange={setValue("mainConcern")}
             maxLength={PATIENT_NOTE_MAX_LENGTH}
             placeholder={`What brings you to ${COMPANY.shortName}?`}
           />
@@ -27,11 +33,10 @@ export function ClinicalContextFields({ form, set }: { form: ProfileData; set: F
           <label className={authStyles.label} htmlFor="goals">
             Goals
           </label>
-          <textarea
+          <TextBox
             id="goals"
-            className={styles.formTextarea}
             value={form.goals}
-            onChange={set("goals")}
+            onValueChange={setValue("goals")}
             maxLength={PATIENT_NOTE_MAX_LENGTH}
             placeholder="What would success look like in 6 months?"
           />
@@ -40,11 +45,10 @@ export function ClinicalContextFields({ form, set }: { form: ProfileData; set: F
           <label className={authStyles.label} htmlFor="diagnosis">
             Diagnosis history
           </label>
-          <textarea
+          <TextBox
             id="diagnosis"
-            className={styles.formTextarea}
             value={form.diagnosisHistory}
-            onChange={set("diagnosisHistory")}
+            onValueChange={setValue("diagnosisHistory")}
             maxLength={PATIENT_NOTE_MAX_LENGTH}
             placeholder="Any prior diagnoses (ADHD, anxiety, depression, etc.)"
           />
@@ -53,11 +57,10 @@ export function ClinicalContextFields({ form, set }: { form: ProfileData; set: F
           <label className={authStyles.label} htmlFor="meds">
             Current medications
           </label>
-          <textarea
+          <TextBox
             id="meds"
-            className={styles.formTextarea}
             value={form.currentMedications}
-            onChange={set("currentMedications")}
+            onValueChange={setValue("currentMedications")}
             maxLength={PATIENT_NOTE_MAX_LENGTH}
             placeholder="Name, dose, frequency — or 'none'"
           />
@@ -66,11 +69,10 @@ export function ClinicalContextFields({ form, set }: { form: ProfileData; set: F
           <label className={authStyles.label} htmlFor="supps">
             Current supplements
           </label>
-          <textarea
+          <TextBox
             id="supps"
-            className={styles.formTextarea}
             value={form.currentSupplements}
-            onChange={set("currentSupplements")}
+            onValueChange={setValue("currentSupplements")}
             maxLength={PATIENT_NOTE_MAX_LENGTH}
             placeholder="Omega-3, magnesium, creatine…"
           />
