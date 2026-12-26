@@ -22,10 +22,10 @@
   },
   "dependencies": {
     "@better-auth/passkey": "^1.7.20",
-    "@bitbaum/accountkit": "^0.40.0",
+    "@bitbaum/accountkit": "^0.41.1",
     "@bitbaum/ai-kit": "^1.43.0",
     "@bitbaum/chartkit": "^0.10.2",
-    "@bitbaum/chatkit": "^0.58.0",
+    "@bitbaum/chatkit": "^0.64.0",
     "@bitbaum/mail-kit": "^0.4.1",
     "@sentry/nextjs": "^10.78.0",
     "bcryptjs": "^3.0.3",
